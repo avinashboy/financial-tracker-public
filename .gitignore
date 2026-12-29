@@ -1,0 +1,16 @@
+# Private financial data: never commit
+data/
+mockup/
+site/dev/data/
+*.xlsx
+
+# Secrets
+.dev.vars
+.env*
+
+# Made by tools
+node_modules/
+dist/
+.wrangler/
+.tanstack/
+.playwright-mcp/

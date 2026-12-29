@@ -1,0 +1,40 @@
+{
+  "name": "financial-tracker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev/start.cjs",
+    "build": "vite build",
+    "check": "tsc --noEmit",
+    "local:sheet": "node dev/sheet.cjs",
+    "local:site": "vite preview --port 3000 --strictPort",
+    "db:local": "wrangler d1 migrations apply financial-tracker --local",
+    "lists:local": "wrangler d1 execute financial-tracker --local --file ../data/start-lists.sql",
+    "lists:live": "wrangler d1 execute financial-tracker --remote --file ../data/start-lists.sql",
+    "db:live": "wrangler d1 migrations apply financial-tracker --remote",
+    "deploy": "npm run check && npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "@simplewebauthn/server": "^14.2.1",
+    "@tanstack/react-form": "^1.33.6",
+    "@tanstack/react-query": "^5.108.9",
+    "@tanstack/react-router": "^1.171.0",
+    "@tanstack/react-start": "^1.170.1",
+    "@tanstack/react-table": "^9.3.1",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.72.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "wrangler": "^4.176.0"
+  }
+}

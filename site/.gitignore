@@ -1,0 +1,9 @@
+node_modules
+dist
+.wrangler
+.tanstack
+.dev.vars
+.env*
+dev/data
+# Your own database and address. wrangler.example.jsonc is what is shared.
+wrangler.jsonc
